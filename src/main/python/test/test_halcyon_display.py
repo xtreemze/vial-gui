@@ -17,7 +17,7 @@ from protocol.halcyon_display import (
     DisplayPattern,
     HalcyonDisplayProtocol,
 )
-from util import MSG_LEN
+from protocol.constants import MSG_LEN
 
 
 class SimulatedKeyboard:

@@ -15,9 +15,10 @@ from protocol.rgb_profiles import (
     RGB_PROFILE_SCOPE_LAYER,
     RGB_PROFILE_UNASSIGNED,
     RGBProfile,
+    RGBProfileProtocolError,
     RGBProfilesProtocol,
 )
-from util import MSG_LEN
+from protocol.constants import MSG_LEN
 
 
 class SimulatedKeyboard:
@@ -77,6 +78,18 @@ class TestRGBProfilesProtocol(unittest.TestCase):
         )
         self.assertIsNone(RGBProfilesProtocol.probe(keyboard))
         keyboard.finish()
+
+    def test_rejects_profile_for_another_target(self):
+        for scope, index in ((RGB_PROFILE_SCOPE_COMBO, 3), (RGB_PROFILE_SCOPE_LAYER, 4)):
+            with self.subTest(scope=scope, index=index):
+                keyboard = SimulatedKeyboard()
+                keyboard.expect(
+                    [RGB_PROFILE_COMMAND, RGB_PROFILE_OP_GET_PROFILE, RGB_PROFILE_SCOPE_LAYER, 3],
+                    [RGB_PROFILE_COMMAND, RGB_PROFILE_OP_GET_PROFILE, scope, index, 7, 11, 22, 123, 99],
+                )
+                with self.assertRaises(RGBProfileProtocolError):
+                    RGBProfilesProtocol.get_profile(keyboard, RGB_PROFILE_SCOPE_LAYER, 3)
+                keyboard.finish()
 
     def test_profile_round_trip_commands(self):
         keyboard = SimulatedKeyboard()

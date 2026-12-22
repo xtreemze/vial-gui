@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import QApplication, QWidget, QScrollArea, QFrame
 from hidproxy import hid
 from keycodes.keycodes import Keycode
 from keymaps import KEYMAPS
+from protocol.constants import MSG_LEN
 
 tr = QCoreApplication.translate
 
@@ -21,8 +22,6 @@ VIAL_SERIAL_NUMBER_MAGIC = "vial:f64c2b3c"
 
 # For bootloader
 VIBL_SERIAL_NUMBER_MAGIC = "vibl:d4f8159c"
-
-MSG_LEN = 32
 
 # these should match what we have in vial-qmk/keyboards/vial_example
 # so that people don't accidentally reuse a sample keyboard UID

@@ -24,6 +24,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run hardware-independent protocol tests
+        working-directory: src/main/python
+        run: >-
+          python -m unittest test.test_halcyon_display test.test_halcyon_settings
+          test.test_rgb_profiles test.test_configurator_protocol_golden_vectors
+
       - name: Install Ruff
         run: python -m pip install --disable-pip-version-check ruff==0.17.8
 
