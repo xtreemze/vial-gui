@@ -22,7 +22,7 @@ from protocol.halcyon_settings import (
     HSV,
     HalcyonSettingsProtocol,
 )
-from util import MSG_LEN
+from protocol.constants import MSG_LEN
 
 
 class SimulatedKeyboard:

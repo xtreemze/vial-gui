@@ -5,7 +5,7 @@ import unittest
 from protocol.halcyon_display import DisplayLayer, DisplayPattern, HalcyonDisplayProtocol
 from protocol.halcyon_settings import HalcyonSettingsProtocol
 from protocol.rgb_profiles import RGBProfilesProtocol
-from util import MSG_LEN
+from protocol.constants import MSG_LEN
 
 
 FIXTURE_PATH = os.path.join(

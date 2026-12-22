@@ -122,6 +122,9 @@ class RGBProfilesProtocol:
         )
         if len(response) < 9:
             raise RGBProfileProtocolError("short RGB profile response")
+        if response[2] != scope or response[3] != index:
+            message = "RGB profile response does not match the requested scope and index"
+            raise RGBProfileProtocolError(message)
         return RGBProfile(response[4], response[5], response[6], response[7], response[8])
 
     @classmethod
